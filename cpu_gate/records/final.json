@@ -1,0 +1,11 @@
+{
+  "seed": 380012,
+  "excluded": 4335,
+  "duplicates": 2,
+  "count": 1260,
+  "files": {
+    "key": "5cf624893c20451ed372ca6a45830c280c797d6df6a5c1830cfcfece33155882",
+    "omitted.gz": "ba3c3f2ff94c8aefbf6acf1798baaf44f401c7defe7726a32edb794cc7076d4a",
+    "public": "fb80def58bf18bcf3cca62cdd593a0161739947f61aceeaa466d8cf15245bf40"
+  }
+}

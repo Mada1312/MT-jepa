@@ -1,0 +1,13 @@
+ref scored 13860 wrong or unjustified 0, byte changes 0
+prf scored 12600 wrong or unjustified 0, byte changes 0
+compact scored 12600 wrong or unjustified 0, byte changes 1988
+cert_old scored 12600 wrong or unjustified 0, byte changes 0
+cert_compact scored 12600 wrong or unjustified 0, byte changes 1988
+buffer scored 12600 wrong or unjustified 0, byte changes 0
+single scored 12600 wrong or unjustified 0, byte changes 0
+batch scored 12600 wrong or unjustified 0, byte changes 0
+native_bfs scored 1260 wrong or unjustified 0, byte changes 0
+compiled scored 12600 wrong or unjustified 0, byte changes 0
+fastcert scored 12600 wrong or unjustified 0, byte changes 0
+all hidden state float bits identical 33062400
+All full-context payloads and kernel decisions match

@@ -1,0 +1,11 @@
+JEPA-GLN-V3-Gate3-AR.html: OK
+JEPA-GLN-V3-Gate3-Results.csv: OK
+JEPA-GLN-V3-Gate3.zip: OK
+JEPA-GLN-V3-Gate3-AR.html: OK
+JEPA-GLN-V3-Gate3-Results.csv: OK
+JEPA-GLN-V3-Gate3-Verification.log: OK
+f74644f23532a40656ae2d81841d3a86e6a60b2e9c4f8f63cd4115d5cf069106  output/JEPA-GLN-V3-Gate3.zip
+../../gln_research/tooling/lean.tar.zst: OK
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  /tmp/gln_v3_depth.aKplH5th/bin/lean
+2.4G	/tmp/gln_v3_depth.aKplH5th

@@ -1,0 +1,3 @@
+dev native_bfs median CPU s 0.073872415
+name | correct | justified | wrong | unjustified | invalid | longer | extra | changed
+BFS 1050 210 0 0 0 0 0 0

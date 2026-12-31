@@ -1,0 +1,15 @@
+gather mean_s 1.83161 percent 27.94
+hidden_mm_bias mean_s 0.75889 percent 11.58
+tanh mean_s 0.24822 percent 3.79
+out_mm_bias mean_s 0.32284 percent 4.92
+sigmoid mean_s 0.59701 percent 9.11
+max mean_s 0.25902 percent 3.95
+ties mean_s 0.71092 percent 10.84
+input mean_s 0.6737 percent 10.28
+graph mean_s 0.61223 percent 9.34
+classify mean_s 0.08971 percent 1.37
+decode mean_s 0.05414 percent 0.83
+print mean_s 0.06081 percent 0.93
+other mean_s 0.33638 percent 5.13
+cpu mean_s 6.5555 percent 100.0
+control mean_s 6.20338 percent 94.63

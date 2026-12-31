@@ -1,0 +1,5 @@
+|---|---|---:|---:|---|
+| policy | original_bfs | 0.454293 | 10/10 | PASS |
+| policy | fast_bfs | 3.042996 | 0/10 | FAIL |
+| hybrid | original_bfs | 25.132015 | 0/10 | FAIL |
+| hybrid | fast_bfs | 180.640006 | 0/10 | FAIL |

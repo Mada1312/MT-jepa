@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/399fe70524a2/gln_v3_depth/cpu_gate/src/shrink_test.py", line 3, in <module>
+    from shrink import shorter
+ModuleNotFoundError: No module named 'shrink'

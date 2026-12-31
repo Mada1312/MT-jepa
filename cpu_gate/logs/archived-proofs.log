@@ -1,0 +1,2 @@
+frozen {'n': 12600, 'answerable': 10500, 'correct': 10500, 'wrong': 0, 'unjustified': 0, 'ambiguous': 2100, 'justified': 2100, 'invalid': 0, 'long': 1676, 'extra': 28944, 'steps': 192744, 'diff': 0}
+short {'n': 12600, 'answerable': 10500, 'correct': 10500, 'wrong': 0, 'unjustified': 0, 'ambiguous': 2100, 'justified': 2100, 'invalid': 0, 'long': 0, 'extra': 0, 'steps': 163800, 'diff': 1676}

@@ -1,0 +1,1 @@
+A positive synthetic case put goal before edges. Rejected by design. Restored the frozen renderer order in this fixture. No scored inputs or runtime changed.
