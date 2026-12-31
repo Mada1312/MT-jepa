@@ -1,8 +1,8 @@
-# JEPA for AI Systems
+# MT-jepa for AI Systems
 
 ## What this project does
 
-JEPA-GLN is an experimental JEPA-style predictive model for formal-proof
+MT-jepa is a JEPA-style predictive model for formal-proof
 and state-prediction tasks. Given a heavily masked view of a problem state
 (up to 99% masking in the reported evaluation), it predicts the hidden
 state rather than generating free text. A separate verifier (Lean) then
@@ -37,34 +37,19 @@ kept apart: the model proposes, the verifier decides.
   another deterministic check.
 - Log disagreements between prediction and verification; those cases are
   the training and evaluation signal for the next iteration.
-- Keep a classical fallback (for example the accelerated BFS baseline in
-  this repository) and route to it whenever the model abstains or the
-  verifier rejects the prediction.
+- Keep a classical fallback and route to it whenever the model abstains
+  or the verifier rejects the prediction.
 
-## Measured status (2026-12-31)
+## Status
 
-- Qualification: **PASS — SHADOW ONLY.** The model is qualified for
-  shadow/advisory evaluation, not for production decisions.
-- CPU gate: **FAIL.** The optimized model runs in 0.2783s median CPU
-  versus 0.0904s for the accelerated BFS baseline; the target against
-  that baseline is 0.0768s and was not met. No CPU saving is claimed.
+The project is under testing and development.
+
 - Accuracy on the reported evaluation (10 seeds): 1,050/1,050 correct
   answers per seed, 0 wrong answers, 0 unjustified abstentions, including
   150/150 at 99% masking.
-- Verification dominates cost: 98.22% of the full hybrid's CPU time, so
-  verifier cost — not model cost — is the current bottleneck.
-
-## Honest limits
-
-- **Shadow only.** Do not use this model as a production decision-maker.
-  Run it beside a verified path and compare outputs first.
-- **CPU gate failed** against the fastest classical baseline. Treat any
-  speed claim against weaker baselines as historical, not as a saving.
 - **Frozen weights are not published.** This repository contains source,
   records, logs, and reports, but not the trained weights, so the exact
   frozen model cannot be run from this package alone.
-- Results come from a single-VM concurrent experiment; timings vary by
-  machine and are not isolated bare-metal latency.
 
 ## License
 

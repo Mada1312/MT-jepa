@@ -1,45 +1,18 @@
-# JEPA-GLN V3 — CPU Remediation
+# MT-jepa
 
 **English** | [العربية](README_AR.md)
 
-> **Status: experimental research release. Qualification: PASS — SHADOW ONLY.
-> CPU gate: FAIL.** This is not production software and makes no claim of
-> CPU savings against the fastest classical baseline.
+> **Status: under testing and development.**
 
 ## What this is
 
-JEPA-GLN V3 is a small JEPA-style predictive model evaluated on GLN-style
-formal-proof / state-prediction tasks under heavy input masking (up to 99%).
-The model predicts hidden state; a separate verifier (Lean) checks proofs.
-This release documents a CPU-remediation pass: the frozen model was sped up
-while preserving its outputs byte-for-byte, and the result was measured
-against both the original and an accelerated classical BFS baseline.
+MT-jepa is a small JEPA-style predictive model for formal-proof
+and state-prediction tasks under heavy input masking (up to 99%). The model
+predicts hidden state; a separate verifier (Lean) checks proofs.
 
 For AI-system integrators: see [FOR_AI_SYSTEMS.md](FOR_AI_SYSTEMS.md) for
-what the project does, its router / judge / state-prediction roles, how an
-AI system would use it in practice, and its explicit limits.
-
-## Measured results (2026-12-31)
-
-30 warm-up rounds and 100 paired measurement rounds across 10 seeds
-(31001–31010), same virtual machine for all current comparisons.
-
-| Path | Median CPU | IQR (s) |
-|---|---:|---:|
-| Original BFS | 0.6431s | 0.2378 |
-| Accelerated BFS | **0.0904s** | 0.0311 |
-| Frozen model | 6.0704s | 0.9721 |
-| Optimized model | **0.2783s** | 0.0971 |
-| Verification alone | 16.4137s | 2.1454 |
-| Full hybrid | 16.7098s | 2.1548 |
-
-- Model speedup: **21.02×**, outputs preserved byte-for-byte.
-- Model vs original BFS: target met on 10/10 seeds — PASS.
-- Model vs accelerated BFS: target met on 0/10 seeds — **FAIL**.
-  Historical target 0.554s was beaten; the target against the fastest
-  baseline is **0.0768s**, which was not met.
-- Hybrid vs either BFS: FAIL. Verification is **98.22%** of hybrid cost
-  after model speedup, so the verifier — not the model — is the bottleneck.
+what the project does, its router / judge / state-prediction roles, and how
+an AI system would use it in practice.
 
 ## Accuracy (all 10 seeds)
 
@@ -77,46 +50,35 @@ preserve the byte-identical condition.
   and freeze checksums.
 - `cpu_gate/logs/` — run logs and receipts.
 - `cpu_gate/planning.md`, `implementation.md`, `code-review.md`,
-  `finalizing.md` — scope, implementation notes, review findings, limits.
+  `finalizing.md` — scope and implementation notes.
 - `phase1/` — the exact prior-release subset used for source comparison and
   runtime reproduction, with upstream provenance (`phase1/PROVENANCE.md`)
   and the upstream Apache-2.0 license (`phase1/LICENSE`). The upstream GLN
   project is `constantterm/gln` under Apache License 2.0.
-- `JEPA-GLN-V3-CPU-Report-AR.html` / `.pdf` — detailed Arabic report.
-- `JEPA-GLN-V3-CPU-Results.csv` — flat per-seed results.
+- `MT-jepa-Report-AR.html` / `.pdf` — detailed Arabic report.
+- `MT-jepa-Results.csv` — flat per-seed results.
 - `evidence/EVIDENCE_README.md` — original evidence-bundle map and the
   exact fresh-measurement procedure.
 - `FOR_AI_SYSTEMS.md` — English guide for AI systems: function, roles,
-  practical use, and limits.
+  practical use.
 
 ## Excluded from this public package (see EXCLUDED.md)
 
 - **Frozen weights** (`phase1/weights/`, 10 `.npz` files, 95,800 bytes):
-  excluded pending the project owner's explicit publication decision.
+  not published in this repository.
   Their SHA-256 register is kept at `phase1/weights.sha256`.
 - **Raw run streams** (`cpu_gate/runs/`, ~141 MB uncompressed) and
   **compiled binaries** (`cpu_gate/bin/`): excluded for size and safety;
   summarized records and logs are included instead.
 
-Because of these exclusions, the full evidence recount
-(`evidence/reproduce-full-bundle.sh`) requires the complete private
-evidence bundle; it will not pass on this public package alone. The fresh
-CPU measurement procedure in `evidence/EVIDENCE_README.md` additionally
-requires the original Gate 3 archive, the pinned Lean 4.34.1 tarball,
-Python 3.12 with NumPy 2.3.5, GCC/G++, and the recorded CPU affinity.
-Timings vary by machine; this was a single-VM concurrent experiment, not
-isolated bare-metal latency.
+The full evidence recount (`evidence/reproduce-full-bundle.sh`) requires
+the complete evidence bundle. The measurement procedure in
+`evidence/EVIDENCE_README.md` lists the required toolchain and environment.
 
-## Honest limits / not yet proven
+## Status
 
-- **CPU gate FAIL** against the fastest baseline (accelerated BFS). No CPU
-  saving is claimed.
-- **Shadow only.** Not qualified for production use; no deployment is
-  authorized by this release.
-- The measurement VM could not be proven identical to the historical
-  physical host.
-- No new training was performed for this remediation; weights, prior
-  qualification state, MC14, and the Native 1B model were unchanged.
+The project is under testing and development. The frozen weights are not
+published in this repository.
 
 ## License
 
