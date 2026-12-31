@@ -15,6 +15,10 @@ This release documents a CPU-remediation pass: the frozen model was sped up
 while preserving its outputs byte-for-byte, and the result was measured
 against both the original and an accelerated classical BFS baseline.
 
+For AI-system integrators: see [FOR_AI_SYSTEMS.md](FOR_AI_SYSTEMS.md) for
+what the project does, its router / judge / state-prediction roles, how an
+AI system would use it in practice, and its explicit limits.
+
 ## Measured results (2026-12-31)
 
 30 warm-up rounds and 100 paired measurement rounds across 10 seeds
@@ -74,20 +78,22 @@ preserve the byte-identical condition.
 - `cpu_gate/logs/` — run logs and receipts.
 - `cpu_gate/planning.md`, `implementation.md`, `code-review.md`,
   `finalizing.md` — scope, implementation notes, review findings, limits.
-- `phase3/` — the exact prior-release subset used for source comparison and
-  runtime reproduction, with upstream provenance (`phase3/PROVENANCE.md`)
-  and the upstream Apache-2.0 license (`phase3/LICENSE`). The upstream GLN
+- `phase1/` — the exact prior-release subset used for source comparison and
+  runtime reproduction, with upstream provenance (`phase1/PROVENANCE.md`)
+  and the upstream Apache-2.0 license (`phase1/LICENSE`). The upstream GLN
   project is `constantterm/gln` under Apache License 2.0.
 - `JEPA-GLN-V3-CPU-Report-AR.html` / `.pdf` — detailed Arabic report.
 - `JEPA-GLN-V3-CPU-Results.csv` — flat per-seed results.
 - `evidence/EVIDENCE_README.md` — original evidence-bundle map and the
   exact fresh-measurement procedure.
+- `FOR_AI_SYSTEMS.md` — English guide for AI systems: function, roles,
+  practical use, and limits.
 
 ## Excluded from this public package (see EXCLUDED.md)
 
-- **Frozen weights** (`phase3/weights/`, 10 `.npz` files, 95,800 bytes):
+- **Frozen weights** (`phase1/weights/`, 10 `.npz` files, 95,800 bytes):
   excluded pending the project owner's explicit publication decision.
-  Their SHA-256 register is kept at `phase3/weights.sha256`.
+  Their SHA-256 register is kept at `phase1/weights.sha256`.
 - **Raw run streams** (`cpu_gate/runs/`, ~141 MB uncompressed) and
   **compiled binaries** (`cpu_gate/bin/`): excluded for size and safety;
   summarized records and logs are included instead.
@@ -120,5 +126,5 @@ Licensed under either of
 - MIT license ([LICENSE-MIT](LICENSE-MIT))
 
 at your option. Publication and dual-licensing decision by the project
-owner, 2026-12-31. Upstream GLN material under `phase3/` remains under its
-original Apache License 2.0 (see `phase3/PROVENANCE.md`).
+owner, 2026-12-31. Upstream GLN material under `phase1/` remains under its
+original Apache License 2.0 (see `phase1/PROVENANCE.md`).
